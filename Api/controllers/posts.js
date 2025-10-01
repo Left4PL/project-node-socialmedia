@@ -1,12 +1,21 @@
 const User = require('../models/user');
 
-exports.getMainPage = (req, res, next) => {
-        User.findById('634fe3b9a83d1c5307ad87f1')
+exports.getUserInfo = (req, res, next) => {
+    const id = req.params.userid;
+        User.findById(id)
         .populate('hobbies')
         .exec()
         .then(docs => {
             console.log(docs);
-            res.status(200).json(docs);
+        if(docs) {
+            res.status(200).json({
+                userInfo: docs
+            });
+        }
+        else {
+            res.status(404)
+            .json({ message: 'Could not find a user with provided ID'});
+        }
         })
         .catch(err => {
             console.log(err);
@@ -14,4 +23,16 @@ exports.getMainPage = (req, res, next) => {
                 error: err
             });
         })
+}
+exports.getPosts = (req, res, next) => {
+        Post.find()
+        .exec()
+        .then(docs => {
+            res.status(200).json(docs);
+        })
+        .catch(err => {
+            res.status(500).json({
+                error: err
+            });
+        });
 }
