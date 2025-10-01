@@ -1,0 +1,39 @@
+const mongoose = require('mongoose');
+const User = require('../models/user');
+
+exports.signupUser = (req, res, next) => {
+    User.find({ email: req.body.email })
+    .exec()
+    .then(user => {
+        if(user.length >= 1) {
+            return res.status(409).json({
+                message: 'User with this email already exists'
+            })
+        }
+        else {
+            const profile = new User({
+                _id: new mongoose.Types.ObjectId(),
+                first_name: req.body.first_name,
+                last_name: req.body.last_name,
+                email: req.body.email,
+                password: req.body.password,
+                residence: req.body.residence,
+                employment: req.body.employment,
+                birthday: req.body.birthday,
+            });
+            profile.save()
+                .then(result => {
+                    console.log(result);
+                    res.status(201).json({
+                        message: 'User account has been successfully created'
+                    });
+                })
+                .catch(err => {
+                    console.log(err);
+                    res.status(500).json({
+                        error: err
+                    })
+                })
+        }
+    })
+}
