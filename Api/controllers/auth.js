@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const fs = require('fs');
 const User = require('../models/user');
 
 exports.signupUser = (req, res, next) => {
@@ -17,6 +18,7 @@ exports.signupUser = (req, res, next) => {
                 last_name: req.body.last_name,
                 email: req.body.email,
                 password: req.body.password,
+                avatar: req.body.image,
                 residence: req.body.residence,
                 employment: req.body.employment,
                 birthday: req.body.birthday,
