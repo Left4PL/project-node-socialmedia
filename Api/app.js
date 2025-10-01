@@ -12,6 +12,7 @@ const multer = require('multer');
 // Enabling packages
 const app = express();
 
+// Saving images
 const fileStorage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, './public/img');
@@ -36,13 +37,29 @@ const fileFilter = (req, file, cb) => {
     }
 }
 
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.json());
 app.use(multer({storage: fileStorage, fileFilter: fileFilter}).single('image'));
 app.use('/img', express.static(path.join(__dirname, 'img')))
 
+// Middleware
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(bodyParser.json());
 app.use(express.static('public'));
 app.use(morgan('dev'));
+
+// CORS Handler
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header(
+        "Access-Control-Allow-Headers",
+        "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+    );
+    if (req.method === "OPTIONS") {
+        res.header("Access-Control-Allow-Methods", "PUT, POST, PATCH, DELETE, GET");
+        return res.status(200).json({});
+    }
+    next();
+});
+
 
 // Routes
 const authRoutes = require('./routes/auth');  
@@ -54,7 +71,7 @@ app.use(postRoutes);
 
 app.use(error404.PageNotFound);
 
-
+// MongoDB connection and starting a server
 mongoose.connect(process.env.MONGO_URI)
     .then(result => {
         app.listen(3000);
