@@ -12,13 +12,18 @@ exports.signupUser = (req, res, next) => {
             })
         }
         else {
+            let image = req.body.image;
+            if(req.file)
+            {
+                image = req.file.path;
+            }
             const profile = new User({
                 _id: new mongoose.Types.ObjectId(),
                 first_name: req.body.first_name,
                 last_name: req.body.last_name,
                 email: req.body.email,
                 password: req.body.password,
-                avatar: req.body.image,
+                avatar: image,
                 residence: req.body.residence,
                 employment: req.body.employment,
                 birthday: req.body.birthday,
