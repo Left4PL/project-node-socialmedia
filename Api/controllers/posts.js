@@ -1,5 +1,5 @@
 const User = require('../models/user');
-
+const Post = require('../models/post');
 exports.getUserInfo = (req, res, next) => {
     const id = req.params.userid;
         User.findById(id)
@@ -9,7 +9,7 @@ exports.getUserInfo = (req, res, next) => {
             console.log(docs);
         if(docs) {
             res.status(200).json({
-                userInfo: docs
+                userInfo: docs,
             });
         }
         else {
@@ -28,7 +28,23 @@ exports.getPosts = (req, res, next) => {
         Post.find()
         .exec()
         .then(docs => {
-            res.status(200).json(docs);
+            const response = {
+                post: docs.map(doc => {
+                    return {
+                        title: doc.title,
+                        content: doc.content,
+                        attachment_img: doc.attachment_img,
+                        likes: doc.likes,
+                        author: {
+                            userId: doc.userId,
+                            avatar: doc.avatar,
+                            first_name: doc.first_name,
+                            last_name: doc.last_name
+                        }
+                    }
+                })
+            };
+            res.status(200).json(response);
         })
         .catch(err => {
             res.status(500).json({
