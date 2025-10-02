@@ -1,8 +1,13 @@
+import { Container } from "react-bootstrap"
+import "bootstrap/dist/css/bootstrap.min.css";
+
 const Home = () => {
     return (
-        <main className="container-xl">
+        <Container fluid="xl">
             Home
-        </main>
+        </Container>
+
+
     )
 }
 

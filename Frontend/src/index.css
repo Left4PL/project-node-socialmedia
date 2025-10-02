@@ -6,7 +6,7 @@ body
 header
 {
     background-color: #4d636f;
-    font-size: 18px;
+    font-size:  18px;
 }
 main
 {
@@ -35,7 +35,7 @@ main
     }
     .navbar-nav
     {
-        flex-direction: row;
+        flex-direction: row !important;
     }
     .nav-link
     {
@@ -44,31 +44,40 @@ main
 }
 .navbar
 {
-    padding: 0;
+    padding: 0 !important;
 }
 .navbar a
 {
-    color: white;
+    color: white !important;
     padding: 0.75rem 2rem;
 }
-.nav-item:hover, .navbar-brand:hover
+.nav-item:hover, .navbar-brand:hover, .navbar a:hover
 {
-    background-color: white;
-    color: black;
+    background-color: white !important;
+    color: black !important;
 }
 .navbar-brand
 {
     padding: 0;
-    margin: 0;
+    margin: 0 !important;
     background-color: #3a4b53;
+}
+.navbar-expand
+{
+    justify-content: space-between !important;
 }
 .nav-item
 {
-    padding: 7px 0;
+    padding: 14px 0;
 }
 .nav-link > img, svg
 {
     max-width: 51px;
+}
+.nav-link
+{
+  padding-left: 0px;
+  padding-right: 0px;
 }
 li
 {
@@ -76,7 +85,7 @@ li
 }
 img, svg
 {
-    vertical-align: unset;
+    vertical-align: unset !important;
 }
 .btn 
 {

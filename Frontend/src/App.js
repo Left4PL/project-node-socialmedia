@@ -1,8 +1,10 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import "./index.css"
 
 // pages & components
 import Home from './pages/Home'
-import NavBar from './components/Navbar';
+import NavBar from './components/Navbar'
+import Footer from './components/Footer'
 
 function App() {
   return (
@@ -16,6 +18,7 @@ function App() {
             element={<Home />}
           />
         </Routes>
+        <Footer />
       </div>
       </BrowserRouter>
     </div>
