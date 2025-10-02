@@ -1,23 +1,28 @@
 import { Card, ListGroup } from "react-bootstrap";
 
 const UserProfile = () => {
+
     return (
         <Card className="user-profile">
             <Card.Body>
                 <Card.Title>
-                    My Profile
+                    Example
+                    {/* {userInfo.first_name}&nbsp;{userInfo.last_name} */}
                 </Card.Title>
-                <img src="" alt="img" />
+                <img src="{userInfo.avatar}" alt="img" />
                     <hr></hr>
                 <ListGroup>
                     <div className="user-info employment">
-                        lul
+                    Example
+                        {/* {userInfo.employment} */}
                     </div>
                     <div className="user-info localization">
-                        lol
+                    Example
+                        {/* {userInfo.residence} */}
                     </div>
                     <div className="user-info birthday">
-                        lel
+                    Example
+                        {/* {userInfo.birthday} */}
                     </div>
                 </ListGroup>
             </Card.Body>
