@@ -62,12 +62,12 @@ app.use((req, res, next) => {
 
 
 // Routes
-const authRoutes = require('./routes/auth');  
-const postRoutes = require('./routes/posts');  
+const mainpageRoutes = require('./routes/main-page');  
+const userRoutes = require('./routes/user');  
 const error404 = require('./controllers/404');
 
-app.use(authRoutes);
-app.use(postRoutes);
+app.use('/api/home', mainpageRoutes);
+app.use('/api/user', userRoutes);
 
 app.use(error404.PageNotFound);
 

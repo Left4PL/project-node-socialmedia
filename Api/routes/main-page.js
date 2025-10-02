@@ -1,5 +1,5 @@
 const express = require('express');
-const pageCon = require('../Api/controllers/posts');
+const pageCon = require('../controllers/main-page');
 
 const router = express.Router();
 

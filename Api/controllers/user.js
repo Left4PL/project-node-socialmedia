@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const User = require('../../models/user');
+const User = require('../models/user');
 
 exports.signupUser = (req, res, next) => {
     User.find({ email: req.body.email })
