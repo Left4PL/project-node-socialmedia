@@ -5,6 +5,8 @@ const router = express.Router();
 
 router.get('/posts', pageCon.getPosts);
 
-router.get('/:userId', pageCon.getUserInfo);
+router.get('/', pageCon.getAllUsers);
+
+router.get('/:id', pageCon.getUserInfo);
 
 module.exports = router;

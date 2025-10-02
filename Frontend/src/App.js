@@ -1,10 +1,12 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import "./index.css"
+import "./custom.scss";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 // pages & components
 import Home from './pages/Home'
+import Login from './pages/Login'
+import Register from './pages/Register'
 import NavBar from './components/Navbar'
-import Footer from './components/Footer'
 
 function App() {
   return (
@@ -17,8 +19,15 @@ function App() {
             path='/'
             element={<Home />}
           />
+          <Route
+            path='/login'
+            element={<Login />}
+          />
+          <Route
+            path='/register'
+            element={<Register />}
+          />
         </Routes>
-        <Footer />
       </div>
       </BrowserRouter>
     </div>

@@ -12,10 +12,10 @@ header
 {
     display: flex;
     flex-direction: row;
-    justify-content: center;
 }
 @media screen and (max-width: 768px) {
-    main {
+    .container-xl
+    {
         display: flex;
         flex-direction: column;
     }
@@ -25,10 +25,10 @@ header
     }
     .navbar-nav
     {
-        flex-direction: column;
+        flex-direction: column !important;
     }
 }
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 769px) {
     .navbar-mobile
     {
         display: none !important;
@@ -39,7 +39,7 @@ header
     }
     .nav-link
     {
-        text-align: center;
+        text-align: center !important;
     }
 }
 .navbar
@@ -117,7 +117,6 @@ img, svg
 {
     box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px !important;
     margin: 15px 0 !important;
-    border-radius: 0% !important;
 }
 .user-profile
 {
@@ -220,8 +219,8 @@ img, svg
 }
 .hey-message
 {
-    background-color: #dfe5e8;
-    border: 1px solid #ccc;
+    background-color: #dfe5e8 !important;
+    border: 1px solid #ccc !important;
 }
 .footer
 {
@@ -232,9 +231,9 @@ img, svg
 }
 .accept
 {
-    background-color: #4CAF50;
+    background-color: #4CAF50 !important;
 }
 .reject
 {
-    background-color: #f44336;
+    background-color: #f44336 !important;
 }
