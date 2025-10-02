@@ -1,6 +1,6 @@
 body
 {
-    background-color: #f5f7f8;
+    background-color: #f5f7f8 !important;
     margin: 0;
 }
 header
@@ -8,7 +8,7 @@ header
     background-color: #4d636f;
     font-size:  18px;
 }
-main
+.container-xl
 {
     display: flex;
     flex-direction: row;
@@ -89,14 +89,21 @@ img, svg
 }
 .btn 
 {
-    background-color: #4d636f;
-    color: white;
-    border-radius: 0%;
-    transition: none;
+    background-color: #4d636f !important;
+    color: white !important;
+    border-radius: 0% !important;
+    transition: none !important;
 }
 .btn:hover
 {
-    background-color: blue;
+    background-color: white !important;
+    color: black !important;
+}
+.accordion-button {
+    justify-content: center;
+}
+.accordion-button:after {
+    display: none !important;
 }
 .like
 {
@@ -108,8 +115,9 @@ img, svg
 }
 .card
 {
-    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
-    margin: 15px 0;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px !important;
+    margin: 15px 0 !important;
+    border-radius: 0% !important;
 }
 .user-profile
 {
