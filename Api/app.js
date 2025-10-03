@@ -65,7 +65,7 @@ app.use((req, res, next) => {
 // Routes
 const mainpageRoutes = require('./routes/main-page');  
 const userRoutes = require('./routes/user');  
-const error404 = require('./controllers/404');
+const postRoutes = require('./routes/posts');
 
 app.use('/api/home', mainpageRoutes);
 app.use('/api/user', userRoutes);

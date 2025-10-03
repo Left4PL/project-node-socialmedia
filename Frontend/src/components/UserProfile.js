@@ -14,7 +14,7 @@ const UserProfile = () => {
                         {user.user.first_name} {user.user.last_name}
                     </div>
                 </Card.Title>
-                    <Image img src={ avatar } alt='img' className="user-icon" />
+                    <Image src={ avatar } alt='img' className="user-icon" />
                     <hr></hr>
                 <ListGroup as="ul">
                     <li className="user-info employment ">
