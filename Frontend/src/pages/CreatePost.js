@@ -12,8 +12,8 @@ const CreatePost = () => {
     const [ title, setTitle ] = useState('')
     const [ content, setContent ] = useState('')
     const [ image, setAttachment ] = useState('')
-    const [ emptyFields, setEmptyFields] = useState([])
-    const { createPost, error, isLoading } = useCreatePost()
+    // const [ emptyFields, setEmptyFields] = useState([])
+    const { createPost, emptyFields, error, isLoading } = useCreatePost()
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {

@@ -12,18 +12,23 @@ export const useCreatePost = () => {
     const createPost = async ( title, content, image ) => {
         setIsLoading(true)
         setError(null)
+        
+        if(!user) {
+            setError('You must be logged in')
+            return
+        }
 
         const response = await fetch('http://localhost:4000/api/posts/create', {
             method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${user.token}`
-            },
             body: JSON.stringify({
                 title,
                 content,
                 image
-            })
+            }),
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${user.token}`
+            }
         })
         const json = await response.json()
 
@@ -37,9 +42,10 @@ export const useCreatePost = () => {
         {
             setError(null)
             setEmptyFields([])
+            setIsLoading(false)
             console.log('post added', json)
-            dispatch({ type: 'CREATE_POST', payload: json })
+            dispatch({ type: 'FETCH_POSTS', payload: json })
         }
     }
-    return { createPost, isLoading, error }
+    return { createPost, emptyFields, isLoading, error }
 }
