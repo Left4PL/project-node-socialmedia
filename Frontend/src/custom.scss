@@ -7,18 +7,25 @@ header
 {
     background-color: #4d636f;
     font-size:  18px;
+    width: 100%;
+    position: fixed;
+    z-index: 1;
 }
 .container-xl
 {
     display: flex;
     flex-direction: row;
     justify-content: center;
+    padding-top: 55px;
 }
 @media screen and (max-width: 768px) {
     .container-xl
     {
         display: flex;
         flex-direction: column;
+    }
+    header {
+        position: static;
     }
     .navbar-main
     {

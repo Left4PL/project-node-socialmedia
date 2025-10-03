@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import "./custom.scss";
 import "bootstrap/dist/css/bootstrap.min.css";
 
@@ -13,9 +13,9 @@ import { useUserContext } from './hooks/useUserContext';
 function App() {
   const { user } = useUserContext()
 
-  const AuthLayout = ({ authenticated }) => {
-    authenticated ? <Outlet /> : <Navigate to='/'/>
-  }
+  // const AuthLayout = ({ authenticated }) => {
+  //   authenticated ? <Outlet /> : <Navigate to='/'/>
+  // }
 
   return (
     <div className="App">

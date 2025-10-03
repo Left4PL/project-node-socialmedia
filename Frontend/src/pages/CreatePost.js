@@ -2,18 +2,19 @@ import { Button,Col, Card, Container, Form, FormLabel } from "react-bootstrap"
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useState } from "react";
 import { useCreatePost } from '../hooks/useCreatePost'
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
 // components
 // import { useEffect, useState } from "react";
 import NavBar from '../components/Navbar'
 import Footer from '../components/Footer'
+
 const CreatePost = () => {
     const [ title, setTitle ] = useState('')
     const [ content, setContent ] = useState('')
     const [ image, setAttachment ] = useState('')
-    // const [ emptyFields, setEmptyFields] = useState([])
-    const { createPost, emptyFields, error, isLoading } = useCreatePost()
+    const [ emptyFields, setEmptyFields] = useState([])
+    const { createPost, error, isLoading } = useCreatePost()
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {

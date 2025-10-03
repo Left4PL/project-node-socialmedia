@@ -14,6 +14,7 @@ import Ads from "../components/RightSection/Ads";
 import Bug from "../components/RightSection/Bug";
 import NavBar from '../components/Navbar'
 import Footer from '../components/Footer'
+import Posts from "../components/Posts/Posts";
 const Home = () => {
 
     return (
@@ -34,6 +35,7 @@ const Home = () => {
                 </Col>
                 <section className="container">
                     <Status />
+                    <Posts />
                 </section>
                 <Col md={2}>
                     <Container>
