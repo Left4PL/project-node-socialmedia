@@ -2,6 +2,7 @@ import { Button,Col, Card, Container, Form, FormLabel } from "react-bootstrap"
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useState } from "react";
 import { useCreatePost } from '../hooks/useCreatePost'
+import { useNavigate } from "react-router-dom";
 
 // components
 // import { useEffect, useState } from "react";
@@ -10,13 +11,15 @@ import Footer from '../components/Footer'
 const CreatePost = () => {
     const [ title, setTitle ] = useState('')
     const [ content, setContent ] = useState('')
-    const [ attachment, setAttachment ] = useState('')
+    const [ image, setAttachment ] = useState('')
     const [ emptyFields, setEmptyFields] = useState([])
     const { createPost, error, isLoading } = useCreatePost()
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault()
-        await createPost(title, content, attachment)
+        await createPost(title, content, image)
+        navigate('/')
     }
 
     return (
@@ -55,7 +58,7 @@ const CreatePost = () => {
                                                 <input
                                                     type='file'
                                                     onChange={(e) => setAttachment(e.target.value)}
-                                                    value={attachment}
+                                                    value={image}
                                                 />
                                             </div>
                                             <Button type='submit' disabled={ isLoading } className='btn submit'>Create</Button>

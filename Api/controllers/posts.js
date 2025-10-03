@@ -2,7 +2,13 @@ const Post = require('../models/post');
 const mongoose = require('mongoose')
 
 exports.CreatePost = async (req, res, next) => {
-    const { title, content, attachment_img } = req.body
+    const { title, content } = req.body
+
+    let attachment_img = req.body.image;
+    if(req.file) 
+    {
+        attachment_img = req.file.path;
+    }
 
     let emptyFields = []
 

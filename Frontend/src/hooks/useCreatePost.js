@@ -9,7 +9,7 @@ export const useCreatePost = () => {
     const { dispatch } = usePostContext();
     const { user } = useUserContext()
 
-    const createPost = async ( title, content, attachment ) => {
+    const createPost = async ( title, content, image ) => {
         setIsLoading(true)
         setError(null)
 
@@ -22,7 +22,7 @@ export const useCreatePost = () => {
             body: JSON.stringify({
                 title,
                 content,
-                attachment
+                image
             })
         })
         const json = await response.json()
