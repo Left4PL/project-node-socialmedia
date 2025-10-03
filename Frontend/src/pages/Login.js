@@ -1,6 +1,7 @@
 import { Button, Card, Col, Container, Form, FormLabel } from "react-bootstrap";
 import { useLogin } from '../hooks/useLogin'
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Login = () => {
     const [ email, setEmail ] = useState('')
@@ -14,7 +15,7 @@ const Login = () => {
     }
 
     return (
-    <main>
+    <main className="pt-5">
         <section>
             <Container fluid='xl'>
                 <Col md={7}>
@@ -32,10 +33,11 @@ const Login = () => {
                                     <input type="password" className='form-control' name="" id="" onChange={(e) => setPassword(e.target.value)} value={password} />
                                 </div>
                                 <Button type='submit' className='btn submit' disabled={isLoading}>Login</Button>
-                                { error && <div className="error">{error}</div>}
+                                { error && <div className="alert alert-danger py-2 mt-3">{error}</div>}
                             </Form>
                         </Card.Body>
                     </Card>
+                    <Link to='/register' className="px-3">Create your new account</Link>
                 </Col>
             </Container>  
       </section>

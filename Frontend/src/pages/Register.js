@@ -81,7 +81,7 @@ const Register = () => {
                                     </div>
                                     <Button type='submit' className='btn submit' disabled={isLoading}>Create your profile!</Button>
                                     <div className="mb-3">
-                                        { error && <div id="helpId" className="error">{ error }</div> }
+                                        { error && <div id="helpId" className="alert alert-danger py-2 mt-3">{ error }</div> }
                                     </div>
                                 </Form>
                             </Card.Body>

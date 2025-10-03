@@ -12,11 +12,15 @@ import UpcomingEvent from "../components/UpcomingEvent";
 import FriendRequest from "../components/FriendRequest";
 import Ads from "../components/Ads";
 import Bug from "../components/Bug";
+import NavBar from '../components/Navbar'
 import Footer from '../components/Footer'
 const Home = () => {
 
     return (
         <main>
+            <header>
+                <NavBar />
+            </header>
             <Container fluid="xl">
                 <Col md={3}>
                     <Container>
@@ -42,7 +46,6 @@ const Home = () => {
                     </Container>
                 </Col>
             </Container>    
-            
             <footer>
                 <Footer />
             </footer>

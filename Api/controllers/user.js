@@ -36,7 +36,7 @@ exports.signupUser = async (req, res, next) => {
      let image = req.body.image;
      if(req.file)
      {
-         image = req.file.path;
+        image = req.file.path;
      }
      try {
         const user = await User.signup(
