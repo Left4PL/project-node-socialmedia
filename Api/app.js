@@ -74,5 +74,10 @@ app.use(error404.PageNotFound);
 // MongoDB connection and starting a server
 mongoose.connect(process.env.MONGO_URI)
     .then(result => {
-        app.listen(4000);
+        app.listen(process.env.PORT, () => {
+            console.log('Succcessfully established connection with db - listening to port', process.env.PORT)
+        })
+    })
+    .catch((error) => {
+        console.log(error)
     })
