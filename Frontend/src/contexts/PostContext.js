@@ -1,33 +1,32 @@
-import { createContext, useReducer } from "react"
+import { createContext, useReducer } from 'react'
 
 export const PostContext = createContext();
 
 export const postsReducer = (state, action) => {
     switch (action.type) {
         case 'FETCH_POSTS':
-            return {
+            return { 
                 posts: action.payload
             }
         case 'CREATE_POST':
             return {
-                posts: [action.payload, ...state.posts]
+                posts: [ ...state.posts, action.payload ]
             }
         case 'DELETE_POST':
             return {
                 posts: state.posts.filter((p) => p._id !== action.payload)
             }
-            default:
-                return state
+        default: return state
     }
 }
 
-export const PostContextProvider = ({ children }) => {
+export const PostsContextProvider = ({ children }) => {
     const [state, dispatch] = useReducer(postsReducer, {
         posts: null
     });
 
     return (
-        <PostContext.Provider value={{...state, dispatch}}>
+        <PostContext.Provider value={{ ...state, dispatch }}>
             { children }
         </PostContext.Provider>
     )

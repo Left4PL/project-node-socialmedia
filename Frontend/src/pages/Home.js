@@ -2,16 +2,16 @@ import { Col, Container} from "react-bootstrap"
 import "bootstrap/dist/css/bootstrap.min.css";
 
 // components
-import UserProfile from "../components/UserProfile";
-import MyList from "../components/MyList";
-import Interests from "../components/Interests";
-import AlertMessage from "../components/AlertMessage";
-import Status from '../components/Status';
+import UserProfile from "../components/LeftSection/UserProfile";
+import MyList from "../components/LeftSection/MyList";
+import Interests from "../components/LeftSection/Interests";
+import AlertMessage from "../components/LeftSection/AlertMessage";
+import Status from '../components/Posts/Status';
 // import { useEffect, useState } from "react";
-import UpcomingEvent from "../components/UpcomingEvent";
-import FriendRequest from "../components/FriendRequest";
-import Ads from "../components/Ads";
-import Bug from "../components/Bug";
+import UpcomingEvent from "../components/RightSection/UpcomingEvent";
+import FriendRequest from "../components/RightSection/FriendRequest";
+import Ads from "../components/RightSection/Ads";
+import Bug from "../components/RightSection/Bug";
 import NavBar from '../components/Navbar'
 import Footer from '../components/Footer'
 const Home = () => {
