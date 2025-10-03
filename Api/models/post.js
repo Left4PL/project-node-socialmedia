@@ -9,24 +9,6 @@ const postSchema = new Schema({
     likes: {
         type: Number,
         default: 0
-    },
-    author: {
-        userId: {
-            type: Schema.Types.ObjectId,
-            rel: 'User',
-        },
-        avatar: {
-            type: String,
-            required: true,
-        },
-        first_name: {
-            type: String,
-            required: true,
-        },
-        last_name: {
-            type: String,
-            required: true,
-        },
     }
 })
 

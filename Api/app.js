@@ -43,6 +43,7 @@ app.use('/img', express.static(path.join(__dirname, 'img')))
 // Middleware
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
+app.use(express.json())
 app.use(express.static('public'));
 app.use(morgan('dev'));
 
@@ -68,8 +69,7 @@ const error404 = require('./controllers/404');
 
 app.use('/api/home', mainpageRoutes);
 app.use('/api/user', userRoutes);
-
-app.use(error404.PageNotFound);
+app.use('/api/posts', postRoutes);
 
 // MongoDB connection and starting a server
 mongoose.connect(process.env.MONGO_URI)

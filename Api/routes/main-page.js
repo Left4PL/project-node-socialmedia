@@ -3,7 +3,6 @@ const pageCon = require('../controllers/main-page');
 
 const router = express.Router();
 
-router.get('/posts', pageCon.getPosts);
 
 router.get('/', pageCon.getAllUsers);
 

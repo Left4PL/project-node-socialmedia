@@ -1,0 +1,48 @@
+const Post = require('../models/post');
+const mongoose = require('mongoose')
+
+exports.CreatePost = async (req, res, next) => {
+    const { title, content, attachment_img } = req.body
+
+    let emptyFields = []
+
+    if(!title) {
+        emptyFields.push('title')
+    }
+    if(!content) {
+        emptyFields.push('content')
+    }
+    if(emptyFields.length > 0) {
+        return res.status(400).json({error: 'You cannot create empty post'})
+    }
+    
+    // if( title.length > 0 || content.length > 0)
+    // {
+    //     return res.status(400).json({error: 'You cannot create empty post'})
+    // }
+
+    try {
+        const user_id = req.user._id
+        const post = await Post.create({title, content, attachment_img, user_id})
+        res.status(200).json(post)
+    }
+    catch (error) {
+        res.status(400).json({ error: error.message })
+    }
+}
+
+exports.getPosts = (req, res, next) => {
+    Post.find()
+    .exec()
+    .then(docs => {
+        res.status(200).json({
+            count: docs.length,
+            posts: docs
+        });
+    })
+    .catch(err => {
+        res.status(500).json({
+            error: err
+        });
+    });
+}
