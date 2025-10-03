@@ -14,7 +14,7 @@ exports.loginUser = async (req, res, next) => {
         // create a token
         const token = createToken(user._id)
 
-        res.status(200).json({ message: 'You have been logged in succcessfully', email, token })
+        res.status(200).json({ email, token })
     } catch (error) {
         res.status(400).json({ error: error.message })
     }
@@ -30,7 +30,6 @@ exports.signupUser = async (req, res, next) => {
         residence,
         employment,
         birthday,
-        status,
         hobbies
      } = req.body
      
@@ -49,7 +48,6 @@ exports.signupUser = async (req, res, next) => {
             employment,  
             birthday,
             image,
-            status,
             hobbies
         )
         

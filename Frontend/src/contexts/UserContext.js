@@ -1,17 +1,13 @@
-import { createContext, useReducer } from "react";
+import { createContext, useReducer, useEffect } from "react";
 
 export const UserContext = createContext();
 
 export const userReducer = (state, action) => {
     switch (action.type) {
-        case 'SET_USER':
-            return {
-                userInfo: action.payload
-            }
-        case 'CREATE_USER':
-            return {
-                userInfo: [action.payload, ...state.userInfo]
-            }
+        case 'LOGIN':
+            return { user: action.payload }
+        case 'LOGOUT': 
+            return { user: null }
         case 'DELETE_USER':
             return {
                 userInfo: state.workouts.filter((u) => u._id !== action.payload._id)
@@ -23,11 +19,22 @@ export const userReducer = (state, action) => {
 
 export const UserContextProvider = ({ children }) => {
     const [state, dispatch] = useReducer(userReducer, {
-        userInfo: null
-    });
+        user: null
+    })
+
+    useEffect(() => {
+        const user = JSON.parse(localStorage.getItem('user'))
+
+        if(user)
+        {
+            dispatch({ type: 'LOGIN', payload: user })
+        }
+    }, [])
+
+    console.log('UserContext state: ', state)
 
     return (
-        <UserContext.Provider value={{...state, dispatch}}>
+        <UserContext.Provider value={{ ...state, dispatch }}>
             { children }
         </UserContext.Provider>
     )
