@@ -6,6 +6,10 @@ const postSchema = new Schema({
     title: String,
     content: String,
     attachment_img: String,
+    user_id: {
+        type: String,
+        required: true
+    },
     likes: {
         type: Number,
         default: 0
