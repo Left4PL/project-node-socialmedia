@@ -8,9 +8,16 @@ const bodyParser = require('body-parser');
 const morgan = require('morgan');
 const mongoose = require('mongoose');
 const multer = require('multer');
+// const csrf = require('csurf');
 
 // Enabling packages
 const app = express();
+
+app.set('view engine','ejs');
+app.set('views', 'views')
+
+// CSRF
+// const csrfProtection = csrf();
 
 // Saving images
 const fileStorage = multer.diskStorage({
@@ -46,6 +53,7 @@ app.use(bodyParser.json());
 app.use(express.json())
 app.use(express.static('public'));
 app.use(morgan('dev'));
+// app.use(csrfProtection);
 
 // CORS Handler
 app.use((req, res, next) => {

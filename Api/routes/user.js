@@ -7,6 +7,8 @@ router.post('/signup', userCon.signupUser);
 
 router.post('/login', userCon.loginUser);
 
-router.patch('/:userId', userCon.UpdateUserData);
+router.patch('/update/:userId', userCon.UpdateUserData);
+
+router.post('/reset', userCon.ForgotPassword);
 
 module.exports = router;

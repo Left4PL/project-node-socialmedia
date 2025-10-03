@@ -35,7 +35,9 @@ const userSchema = new Schema({
     hobbies: 
         [
             { hobby: { type: Object } }
-        ]
+        ],
+    resetToken: String,
+    resetTokenExpiration: Date,
 })
 
 // static signup method
@@ -113,6 +115,22 @@ userSchema.statics.login = async function( email, password ) {
     }
 
     return user
+}
+
+// static resetpwd method
+userSchema.statics.forgotpwd = async function( email ) {
+    
+    const user = await this.findOne( email )
+    // validation
+    if(!user)
+        {
+            throw Error('No account was found with that email')
+        }
+}
+
+userSchema.statics.setNewPassword = async function ( password ) {
+    const salt = bcrypt.genSalt(10).toString('hex');
+    this.password = bcrypt.hash(password, salt)
 }
 
 module.exports = mongoose.model('User', userSchema);

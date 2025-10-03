@@ -1,0 +1,47 @@
+<%- include('./includes/head.ejs')  %> 
+<%- include('./includes/menu.ejs') %>
+<main>
+    <section class="container-xl col-md-7">    
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Register you profile!</h4>
+                <hr>
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="" class="form-label">First Name*</label>
+                        <input type="text" class="form-control" name="" id="" aria-describedby="helpId" placeholder="example: John">
+                    </div>
+                    <div class="mb-3">
+                        <label for="" class="form-label">Last Name*</label>
+                        <input type="text" class="form-control" name="" id="" aria-describedby="helpId" placeholder="example: Doe">
+                    </div>
+                    <div class="mb-3">
+                        <label for="" class="form-label">Your email*</label>
+                        <input type="email" class="form-control" name="" id="" aria-describedby="helpId" placeholder="example: abc@mail.com">
+                        <small id="helpId" class="form-text text-muted">Make sure email you've chosen isn't already used for another profile</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="" class="form-label">What's your Employment status? (where are you working):</label>
+                        <input type="text" class="form-control" name="" id="" aria-describedby="helpId" placeholder="example: Designer, UI">
+                    </div>
+                    <div class="mb-3">
+                        <label for="" class="form-label">Your Birthday*</label>
+                        <input type="text" class="form-control" name="" id="" aria-describedby="helpId" placeholder="example: April 1, 1998">
+                    </div>
+                    <div class="mb-3">
+                        <label for="" class="form-label">Add your avatar</label>
+                        <input type="file" class="form-control" name="" id="" aria-describedby="helpId">
+                        <small id="helpId" class="form-text text-muted">Maximum resolution file 500x500 px</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small id="helpId" class="form-text text-muted">* field required</small>
+                    </div>
+                    <button type="submit" class="btn submit">Sign up</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

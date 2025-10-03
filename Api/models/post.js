@@ -10,10 +10,14 @@ const postSchema = new Schema({
         type: String,
         required: true
     },
+    author: { 
+        type: Object, 
+        required: true 
+    },
     likes: {
         type: Number,
         default: 0
     }
-})
+}, { timestamps: true })
 
 module.exports = mongoose.model('Post', postSchema);
