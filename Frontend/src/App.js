@@ -8,8 +8,6 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import CreatePost from './pages/CreatePost'
 import PageNotFound from './pages/PageNotFound'
-import ForgotPwd from './pages/ForgotPassword';
-import ResetPwd from './pages/ResetPassword';
 import { useUserContext } from './hooks/useUserContext';
 
 function App() {
@@ -32,14 +30,6 @@ function App() {
           <Route
             path='/login'
             element={ !user ? <Login /> : <Navigate to='/' />}
-          />
-          <Route
-            path='/register'
-            element={ !user ? <Register /> : <Navigate to='/' />}
-          />
-          <Route
-            path='/reset/:id'
-            element={ !user ? <ResetPwd /> : <Navigate to='/' />}
           />
           <Route
             path='/register'
